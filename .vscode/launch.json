@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "GreedyAlgo",
+      "request": "launch",
+      "mainClass": "GreedyAlgo",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "practice",
+      "request": "launch",
+      "mainClass": "practice",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "StackB",
+      "request": "launch",
+      "mainClass": "StackB",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "LLFramwork",
+      "request": "launch",
+      "mainClass": "LLFramwork",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "LinkedList",
+      "request": "launch",
+      "mainClass": "LinkedList",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "ArrayLists",
+      "request": "launch",
+      "mainClass": "ArrayLists",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
+      "name": "Backtracking",
+      "request": "launch",
+      "mainClass": "Backtracking",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": true,
+      "cwd": "c:/Users/anujk/Desktop/Java Programming Language",
+      "program": "c:/Users/anujk/Desktop/Java Programming Language/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}
