@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "BinaryTreesB",
+      "request": "launch",
+      "mainClass": "BinaryTreesB",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
       "name": "GreedyAlgo",
       "request": "launch",
       "mainClass": "GreedyAlgo",
