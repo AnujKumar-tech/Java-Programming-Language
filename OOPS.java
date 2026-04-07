@@ -380,12 +380,12 @@
 // }
 
 //OOPS question practice
-import java.util.*;
-public class OOPS{
-    public static void main(String args[]){
+// import java.util.*;
+// public class OOPS{
+//     public static void main(String args[]){
 
-    }
-}
-class complex{
+//     }
+// }
+// class complex{
 
-}
+// }
