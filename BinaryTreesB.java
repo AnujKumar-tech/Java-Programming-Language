@@ -397,6 +397,66 @@
 
 
 //Approach 2 ->o(n)
+// import java.util.*;
+// import java.util.LinkedList;
+// public class BinaryTreesB {
+//     static class Node {
+//         int data;
+//         Node left, right;
+
+//         public Node(int data){
+//             this.data = data;
+//             this.left = null;
+//             this.right = null;
+//         }
+//     }
+//     public static int height(Node root){
+//         if(root == null){
+//             return 0;
+//         }
+//         int lh = height(root.left);
+//         int rh = height(root.right);
+
+//         return Math.max(lh,rh) + 1;
+//     }
+//     static class Info {
+//         int diam;
+//         int ht;
+
+//         public Info(int diam, int ht){
+//             this.diam = diam;
+//             this.ht = ht;
+//         }
+//     }
+//     public static Info diameter(Node root){
+//         if(root == null){
+//             return new Info(0,0);
+//         }
+
+//         Info leftInfo = diameter(root.left);
+//         Info rightInfo = diameter(root.right);
+
+//         int diam = Math.max(Math.max(leftInfo.diam,rightInfo.diam),leftInfo.ht + rightInfo.ht + 1);
+//         int ht = Math.max(leftInfo.ht, rightInfo.ht) + 1;
+
+//         return new Info(diam, ht);
+
+//     }
+//     public static void main(String[] args) {
+//         Node root = new Node(1);
+//         root.left = new Node(2);
+//         root.right = new Node(3);
+//         root.left.left = new Node(4);
+//         root.left.right = new Node(5);
+//         root.right.left = new Node(6);
+//         root.right.right = new Node(7);
+
+//         System.out.println(diameter(root).diam);
+//     }
+// }
+
+
+//Subtree of another tree
 import java.util.*;
 import java.util.LinkedList;
 public class BinaryTreesB {
@@ -410,37 +470,33 @@ public class BinaryTreesB {
             this.right = null;
         }
     }
-    public static int height(Node root){
-        if(root == null){
-            return 0;
+    
+    public static boolean isIdentical(Node node, Node subRoot){
+        if(node == null && subRoot == null){
+            return true;
+        }else if(node == null || subRoot == null || node.data != subRoot.data){
+            return false;
         }
-        int lh = height(root.left);
-        int rh = height(root.right);
-
-        return Math.max(lh,rh) + 1;
+        if(!isIdentical(node.left, subRoot.left)){
+            return false;
+        }
+        if(!isIdentical(node.right, subRoot.right)){
+            return false;
+        }
+        return true;
     }
-    static class Info {
-        int diam;
-        int ht;
 
-        public Info(int diam, int ht){
-            this.diam = diam;
-            this.ht = ht;
-        }
-    }
-    public static Info diameter(Node root){
+    public static boolean isSubtree(Node root, Node subRoot){
         if(root == null){
-            return new Info(0,0);
+            return false;
+        }
+        if(root.data == subRoot.data){
+            if(isIdentical(root,subRoot)){
+                return true;
+            }
         }
 
-        Info leftInfo = diameter(root.left);
-        Info rightInfo = diameter(root.right);
-
-        int diam = Math.max(Math.max(leftInfo.diam,rightInfo.diam),leftInfo.ht + rightInfo.ht + 1);
-        int ht = Math.max(leftInfo.ht, rightInfo.ht) + 1;
-
-        return new Info(diam, ht);
-
+        return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
     }
     public static void main(String[] args) {
         Node root = new Node(1);
@@ -451,6 +507,10 @@ public class BinaryTreesB {
         root.right.left = new Node(6);
         root.right.right = new Node(7);
 
-        System.out.println(diameter(root).diam);
+        Node subRoot = new Node(2);
+        subRoot.left = new Node(4);
+        subRoot.right = new Node(5);
+
+        System.out.println(isSubtree(root,subRoot));
     }
 }
