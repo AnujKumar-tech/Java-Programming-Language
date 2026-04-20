@@ -18,9 +18,6 @@ public class AVLTrees {
 
         return root.height;
     }
-    static int max(int a,int b){
-        return (a > b) ? a : b;
-    }
 
     //Right rotate subtree riited with y
     public static Node rightRotate(Node y){
@@ -45,7 +42,7 @@ public class AVLTrees {
         Node y = x.right;
         Node T2 = y.left;
 
-        //rotation using 3 nodes
+        //Rotation using 3 nodes
 
         y.left = x;
         x.right = T2;
@@ -101,7 +98,7 @@ public class AVLTrees {
             root.right = rightRotate(root.right);
             return leftRotate(root);
         }
-        return root;//returned if AVL balanced
+        return root; //returned if AVL balanced
     }
     public static void preorder(Node root){
         if(root == null){
