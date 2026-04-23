@@ -1,121 +1,197 @@
-import org.w3c.dom.Node;
+class Node {
+    int key, height;
+    Node left, right;
+
+    Node(int d) {
+        key = d;
+        height = 1;
+    }
+}
 
 public class AVLTrees {
-    static class Node {
-        int data, height;
-        Node left, right;
+    Node root;
 
-        Node (int data){
-            this.data = data;
-            height = 1;
-        }
-    }
-    public static Node root;
-
-    public static int height(Node root){
-        if(root == null)
-            return 0;
-
-        return root.height;
+    // Utility: height
+    int height(Node N) {
+        if (N == null) return 0;
+        return N.height;
     }
 
-    //Right rotate subtree riited with y
-    public static Node rightRotate(Node y){
+    // Utility: max
+    int max(int a, int b) {
+        return (a > b) ? a : b;
+    }
+
+    // Right rotate
+    Node rightRotate(Node y) {
         Node x = y.left;
         Node T2 = x.right;
 
-        //rotation using 3 nodes
+        // Perform rotation
         x.right = y;
         y.left = T2;
 
-        //updata heights
-        y.height = Math.max(height(y.left), height(y.right)) + 1;
+        // Update heights
+        y.height = max(height(y.left), height(y.right)) + 1;
+        x.height = max(height(x.left), height(x.right)) + 1;
 
-        x.height = Math.max(height(x.left), height(x.right)) + 1;
-
-        //x is new root
+        // Return new root
         return x;
     }
-    // Left rotate subtree rooted with x
 
-    public static Node leftRotate(Node x){
+    // Left rotate
+    Node leftRotate(Node x) {
         Node y = x.right;
         Node T2 = y.left;
 
-        //Rotation using 3 nodes
-
+        // Perform rotation
         y.left = x;
         x.right = T2;
 
-        //update heights
-        x.height = Math.max(height(x.left), height(x.right)) + 1;
+        // Update heights
+        x.height = max(height(x.left), height(x.right)) + 1;
+        y.height = max(height(y.left), height(y.right)) + 1;
 
-        y.height = Math.max(height(y.left), height(y.right)) + 1;
-
-        // y is new root
+        // Return new root
         return y;
     }
-    // Get Balance factor of node
-    public static int getBalance(Node root){
-        if(root == null)
-            return 0;
-        return height(root.left) - height(root.right);
+
+    // Get balance factor
+    int getBalance(Node N) {
+        if (N == null) return 0;
+        return height(N.left) - height(N.right);
     }
-    public static Node insert(Node root, int key){
-        if(root == null)
-            return new Node(key);
 
-        if(key < root.data)
-            root.left = insert(root.left, key);
-        else if(key > root.data)
-            root.left = insert(root.left, key);
-        else if(key > root.data)
-            root.right=insert(root.right,key);
-        else
-            return root; // Duplicate keys not allowed
+    // Insert node
+    Node insert(Node node, int key) {
+        // Normal BST insertion
+        if (node == null) return new Node(key);
 
-        //update root height
-        root.height = 1 + Math.max(height(root.left),height(root.right));
+        if (key < node.key)
+            node.left = insert(node.left, key);
+        else if (key > node.key)
+            node.right = insert(node.right, key);
+        else // Equal keys not allowed
+            return node;
 
-        //Get root's balance factor
-        int bf = getBalance(root);
+        // Update height
+        node.height = 1 + max(height(node.left), height(node.right));
 
-        //left left case
-        if(bf > 1 && key < root.left.data)
+        // Get balance factor
+        int balance = getBalance(node);
+
+        // Balance cases
+        if (balance > 1 && key < node.left.key) // LL
+            return rightRotate(node);
+
+        if (balance < -1 && key > node.right.key) // RR
+            return leftRotate(node);
+
+        if (balance > 1 && key > node.left.key) { // LR
+            node.left = leftRotate(node.left);
+            return rightRotate(node);
+        }
+
+        if (balance < -1 && key < node.right.key) { // RL
+            node.right = rightRotate(node.right);
+            return leftRotate(node);
+        }
+
+        return node;
+    }
+
+    // Find min value node
+    Node minValueNode(Node node) {
+        Node current = node;
+        while (current.left != null)
+            current = current.left;
+        return current;
+    }
+
+    // Delete node
+    Node deleteNode(Node root, int key) {
+        if (root == null) return root;
+
+        // BST delete
+        if (key < root.key)
+            root.left = deleteNode(root.left, key);
+        else if (key > root.key)
+            root.right = deleteNode(root.right, key);
+        else {
+            // Node with one child or no child
+            if ((root.left == null) || (root.right == null)) {
+                Node temp = (root.left != null) ? root.left : root.right;
+
+                if (temp == null) {
+                    temp = root;
+                    root = null;
+                } else {
+                    root = temp; // Copy contents
+                }
+            } else {
+                // Node with two children
+                Node temp = minValueNode(root.right);
+                root.key = temp.key;
+                root.right = deleteNode(root.right, temp.key);
+            }
+        }
+
+        if (root == null) return root;
+
+        // Update height
+        root.height = 1 + max(height(root.left), height(root.right));
+
+        // Get balance
+        int balance = getBalance(root);
+
+        // Balance cases
+        if (balance > 1 && getBalance(root.left) >= 0) // LL
             return rightRotate(root);
 
-        //right right case
-        if(bf < -1 && key > root.right.right.data)
-            return leftRotate(root);
-
-        //left rigth case
-        if(bf  >1 && key > root.left.data) {
+        if (balance > 1 && getBalance(root.left) < 0) { // LR
             root.left = leftRotate(root.left);
             return rightRotate(root);
         }
-        //right left case
-        if(bf < -1 && key < root.right.data){
+
+        if (balance < -1 && getBalance(root.right) <= 0) // RR
+            return leftRotate(root);
+
+        if (balance < -1 && getBalance(root.right) > 0) { // RL
             root.right = rightRotate(root.right);
             return leftRotate(root);
         }
-        return root; //returned if AVL balanced
-    }
-    public static void preorder(Node root){
-        if(root == null){
-            return;
-        }
-        System.out.print(root.data +" ");
-        preorder(root.left);
-        preorder(root.right);
-    }
-    public static void main(String[] args) {
-        root = insert(root,10);
-        root = insert(root,20);
-        root = insert(root,30);
-        root = insert(root,40);
-        root = insert(root,50);
-        root = insert(root,25);
 
-        preorder(root);
+        return root;
+    }
+
+    // Inorder traversal
+    void inorder(Node node) {
+        if (node != null) {
+            inorder(node.left);
+            System.out.print(node.key + " ");
+            inorder(node.right);
+        }
+    }
+
+    // Driver code
+    public static void main(String[] args) {
+        AVLTrees tree = new AVLTrees();
+
+        tree.root = tree.insert(tree.root, 10);
+        tree.root = tree.insert(tree.root, 20);
+        tree.root = tree.insert(tree.root, 30);
+        tree.root = tree.insert(tree.root, 40);
+        tree.root = tree.insert(tree.root, 50);
+        tree.root = tree.insert(tree.root, 25);
+
+        System.out.println("Inorder traversal of AVL tree:");
+        tree.inorder(tree.root);
+        System.out.println();
+
+        tree.root = tree.deleteNode(tree.root, 40);
+
+        System.out.println("Inorder traversal after deletion:");
+        tree.inorder(tree.root);
+        System.out.println();
     }
 }

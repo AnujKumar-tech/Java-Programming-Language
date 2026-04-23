@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "AVLTree",
+      "request": "launch",
+      "mainClass": "AVLTree",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
       "name": "BinaryTreesB",
       "request": "launch",
       "mainClass": "BinaryTreesB",
