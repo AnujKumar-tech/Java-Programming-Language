@@ -1,4 +1,5 @@
 // import java.util.*;
+
 // import java.util.HashMap;
 // public class Hashing {
 //     public static void main(String[] args) {
@@ -277,36 +278,184 @@
 // }
 
 //valid Anagram
-import java.util.*;
-public class Hashing {
-    public static boolean isAnagram(String s, String t){
-        if(s.length() != t.length()){
-            return false;
-        }
-        HashMap<Character, Integer> map = new HashMap<>();
+// import java.util.*;
+// public class Hashing {
+//     public static boolean isAnagram(String s, String t){
+//         if(s.length() != t.length()){
+//             return false;
+//         }
+//         HashMap<Character, Integer> map = new HashMap<>();
 
-        for(int i=0; i<s.length(); i++){
-            char ch = s.charAt(i);
-            map.put(ch, map.getOrDefault(ch,0)+1);
+//         for(int i=0; i<s.length(); i++){
+//             char ch = s.charAt(i);
+//             map.put(ch, map.getOrDefault(ch,0)+1);
+//         }
+//         for(int i=0; i<t.length(); i++){
+//             char ch = t.charAt(i);
+//             if(map.get(ch) != null){
+//                 if(map.get(ch) == 1){
+//                     map.remove(ch);
+//                 }else{
+//                     map.put(ch, map.get(ch)-1);
+//                 }
+//             }else{
+//                 return false;
+//             }
+//         }
+//         return map.isEmpty();
+//     }
+//     public static void main(String[] args) {
+//         String s = "race";
+//         String t = "care";
+
+//         System.out.print(isAnagram(s, t));
+//     }
+// }
+
+
+//HashSet
+// import java.util.*;
+// public class Hashing {
+//     public static void main(String[] args) {
+//         HashSet<Integer> set = new HashSet<>();
+
+//         set.add(1);
+//         set.add(2);
+//         set.add(4);
+//         set.add(2);
+//         set.add(1);
+
+//         System.out.println(set);
+
+//         // if(set.contains(2)){
+//         //     System.out.println("set contains 2");
+//         // }
+//         // if(set.contains(3)){
+//         //     System.out.println("set contains 3");
+//         // }
+
+//         // set.remove(2);
+//         // if(set.contains(2)){
+//         //     System.out.println("set contains 2");
+//         // }
+
+//         set.clear();
+//         System.out.println(set.size());
+//     }
+// }
+
+
+//Iteration on HashSet
+
+// import java.util.HashSet;
+// import java.util.Iterator;
+
+// public class Hashing {
+//     public static void main(String[] args) {
+//         HashSet<String> cities = new HashSet<>();
+//         cities.add("Delhi");
+//         cities.add("Mumbai");
+//         cities.add("Noida");
+//         cities.add("Bengaluru");
+
+//         // Iterator it = cities.iterator(); //0(n)
+//         // while(it.hasNext()){
+//         //     System.out.println(it.next());
+//         // }
+
+//         for(String city : cities){
+//             System.out.println(city);
+//         }
+//     }
+// }
+
+
+//LinkedHashSet,TreeSet
+// import java.util.*;
+
+// public class Hashing {
+//     public static void main(String[] args) {
+//         HashSet<String> cities = new HashSet<>();
+//         cities.add("Delhi");
+//         cities.add("Mumbai");
+//         cities.add("Nodia");
+//         cities.add("Bengalura");
+//         System.out.println(cities);
+
+//         LinkedHashSet<String> lhs = new LinkedHashSet<>();
+//         lhs.add("Delhi");
+//         lhs.add("Mumbai");
+//         lhs.add("Nodia");
+//         lhs.add("Bengalura");
+
+//         System.out.println(lhs);
+
+//         TreeSet<String> ts = new TreeSet<>();
+//         ts.add("Delhi");
+//         ts.add("Mumbai");
+//         ts.add("Nodia");
+//         ts.add("Bengalura");
+
+//         System.out.println(ts);
+
+//     }
+// }
+
+import java.util.HashSet;
+import java.util.Iterator;
+
+///Count Distinct Elements
+// import java.util.*;
+
+// public class Hashing {
+//     public static void main(String[] args) {
+//         int nums[] = {4,3,2,5,6,7,4,3,2,1};
+
+//         HashSet<Integer> set = new HashSet<>();
+
+//         for(Integer num : nums){
+//             set.add(num);
+//         }
+//         System.out.println("ans = "+ set.size());
+//     }
+// }
+
+
+//Union & Intersection of 2 arraya
+public class Hashing {
+    public static void main(String[] args) {
+        int arr1[] = {7,3,9};
+        int arr2[] = {6,3,9,2,9,4};
+
+        HashSet<Integer> set = new HashSet<>();
+        //union
+        for(Integer arr : arr1){
+            set.add(arr);
         }
-        for(int i=0; i<t.length(); i++){
-            char ch = t.charAt(i);
-            if(map.get(ch) != null){
-                if(map.get(ch) == 1){
-                    map.remove(ch);
-                }else{
-                    map.put(ch, map.get(ch)-1);
-                }
-            }else{
-                return false;
+        for(Integer arr : arr2){
+            set.add(arr);
+        }
+        Iterator it = set.iterator();
+        while(it.hasNext()){
+            System.out.println(it.next());
+        }
+
+        //intersection
+        set.clear();
+        for(Integer arr : arr1){
+            set.add(arr);
+        }
+        int count = 0;
+        for(Integer arr : arr2){
+            if(set.contains(arr)){
+                count++;
+                set.remove(arr);
             }
         }
-        return map.isEmpty();
-    }
-    public static void main(String[] args) {
-        String s = "race";
-        String t = "care";
+        Iterator itr = set.iterator();
+        while(itr.hasNext()){
+            System.out.println(itr.next());
+        }
 
-        System.out.print(isAnagram(s, t));
     }
 }
