@@ -401,6 +401,7 @@
 //     }
 // }
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
@@ -422,40 +423,76 @@ import java.util.Iterator;
 
 
 //Union & Intersection of 2 arraya
+// public class Hashing {
+//     public static void main(String[] args) {
+//         int arr1[] = {7,3,9};
+//         int arr2[] = {6,3,9,2,9,4};
+
+//         HashSet<Integer> set = new HashSet<>();
+//         //union
+//         for(Integer arr : arr1){
+//             set.add(arr);
+//         }
+//         for(Integer arr : arr2){
+//             set.add(arr);
+//         }
+//         Iterator it = set.iterator();
+//         while(it.hasNext()){
+//             System.out.println(it.next());
+//         }
+
+//         //intersection
+//         set.clear();
+//         for(Integer arr : arr1){
+//             set.add(arr);
+//         }
+//         int count = 0;
+//         for(Integer arr : arr2){
+//             if(set.contains(arr)){
+//                 count++;
+//                 set.remove(arr);
+//             }
+//         }
+//         Iterator itr = set.iterator();
+//         while(itr.hasNext()){
+//             System.out.println(itr.next());
+//         }
+
+//     }
+// }
+
+
+//Find Itinerary from Tickets
+import java.util.*;
 public class Hashing {
-    public static void main(String[] args) {
-        int arr1[] = {7,3,9};
-        int arr2[] = {6,3,9,2,9,4};
+    public static String getStart(HashMap<String, String> tickets){
+        HashMap<String,String> revMap = new HashMap<>();
 
-        HashSet<Integer> set = new HashSet<>();
-        //union
-        for(Integer arr : arr1){
-            set.add(arr);
+        for(String key : tickets.keySet()){
+            revMap.put(tickets.get(key),key);
         }
-        for(Integer arr : arr2){
-            set.add(arr);
-        }
-        Iterator it = set.iterator();
-        while(it.hasNext()){
-            System.out.println(it.next());
-        }
-
-        //intersection
-        set.clear();
-        for(Integer arr : arr1){
-            set.add(arr);
-        }
-        int count = 0;
-        for(Integer arr : arr2){
-            if(set.contains(arr)){
-                count++;
-                set.remove(arr);
+        for(String key : tickets.keySet()){
+            if(!revMap.containsKey(key)){
+                return key; //starting point
             }
         }
-        Iterator itr = set.iterator();
-        while(itr.hasNext()){
-            System.out.println(itr.next());
+        return null;
+    }
+    public static void main(String[] args) {
+        HashMap<String, String> tickets = new HashMap<>();
+        tickets.put("Chennai","Bengaluru");
+        tickets.put("Munbai","Delhi");
+        tickets.put("Goa","Chennai");
+        tickets.put("Delhi","Goa");
+
+        String start = getStart(tickets);
+
+        for(String key : tickets.keySet()){
+            System.out.print("->"+ tickets.get(start));
+            start = tickets.get(start);
         }
+
+        
 
     }
 }
