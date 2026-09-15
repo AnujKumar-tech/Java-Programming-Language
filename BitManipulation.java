@@ -52,13 +52,13 @@
 // }
 
 //Binary Right Shift
-// import java.util.*;
-// public class BitManipulation{
-//     public static void main(String args[]){
-//     System.out.println(6>>1);
+import java.util.*;
+public class BitManipulation{
+    public static void main(String args[]){
+    System.out.println(6>>1);
 
-//     }
-// }
+    }
+}
 
 // Q-Even OR Odd
 // public class BitManipulation{
@@ -250,10 +250,10 @@
 // }
 
 
-public class BitManipulation{
-    public static void main(String args[]){
-        for(char ch = 'A'; ch <= 'Z'; ch++){
-            System.out.print((char)(ch | ' '));
-        }
-    }
-}
+// public class BitManipulation{
+//     public static void main(String args[]){
+//         for(char ch = 'A'; ch <= 'Z'; ch++){
+//             System.out.print((char)(ch | ' '));
+//         }
+//     }
+// }

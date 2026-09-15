@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "arraysPractice",
+      "request": "launch",
+      "mainClass": "arraysPractice",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
       "name": "AVLTree",
       "request": "launch",
       "mainClass": "AVLTree",

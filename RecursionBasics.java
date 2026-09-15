@@ -174,25 +174,25 @@
 // }
 
 //more optimized
-public class RecursionBasics{
-    public static int optimizedpower3(int a,int n){
-            if(n == 0){
-                return 1;
-            }
-            int halfPower = optimizedpower3(a,n/2);
-            int halfPowerSq = halfPower * halfPower;
-            //n is odd
-            if(n % 2 != 0){
-                halfPowerSq = a * halfPowerSq;
-            }
-            return halfPowerSq;
-    }
-    public static void main(String args[]){
-        int a = 2;
-        int n = 10;
-       System.out.println(optimizedpower3(a,n));
-    }
-}
+// public class RecursionBasics{
+//     public static int optimizedpower3(int a,int n){
+//             if(n == 0){
+//                 return 1;
+//             }
+//             int halfPower = optimizedpower3(a,n/2);
+//             int halfPowerSq = halfPower * halfPower;
+//             //n is odd
+//             if(n % 2 != 0){
+//                 halfPowerSq = a * halfPowerSq;
+//             }
+//             return halfPowerSq;
+//     }
+//     public static void main(String args[]){
+//         int a = 2;
+//         int n = 10;
+//        System.out.println(optimizedpower3(a,n));
+//     }
+// }
 
 // Tiling Problem(givem a " 2 x n" board and tiles of size"2 x 1,
 // count tht number of ways to tht given board using the 2 x 1 tiles.)
@@ -349,20 +349,20 @@ public class RecursionBasics{
 // }
 
 //5th question
-// public class RecursionBasics{
-//     public static void towerOfHanoi(int n,String src,String helper,String dest ){
-//         if(n == 1){
-//             System.out.println("transfer disk "+n+" from "+src+" to "+dest);
-//             return; 
-//         }
-//         towerOfHanoi(n-1,src,dest,helper);
-//         System.out.println("transfer disk "+n+" from "+src+" to "+dest);
-//         towerOfHanoi(n-1,helper,src,dest);
-//     }
-//     public static void main(String args[]){
-//         int n = 3;
-//         towerOfHanoi(n,"S","H","D");
-//     }
-// }
+public class RecursionBasics{
+    public static void towerOfHanoi(int n,String src,String helper,String dest ){
+        if(n == 1){
+            System.out.println("transfer disk "+n+" from "+src+" to "+dest);
+            return; 
+        }
+        towerOfHanoi(n-1,src,dest,helper);
+        System.out.println("transfer disk "+n+" from "+src+" to "+dest);
+        towerOfHanoi(n-1,helper,src,dest);
+    }
+    public static void main(String args[]){
+        int n = 3;
+        towerOfHanoi(n,"S","H","D");
+    }
+}
 
 

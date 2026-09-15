@@ -476,18 +476,65 @@ import java.util.Scanner;
 //     }
 // }
 
-import java.util.LinkedList;;
-public class practice {
+// import java.util.LinkedList;;
+// public class practice {
 
+//     public static void main(String[] args) {
+//         LinkedList<Integer> LL = new LinkedList<>();
+//         LL.addLast(1);
+//         LL.addLast(1);
+//         LL.addLast(2);
+//         LL.addFirst(3);
+//         LL.addFirst(4);
+//         LL.removeFirst();
+//         LL.removeLast();
+//         System.out.println(LL);
+//     }
+// }
+
+// public class practice {
+//     public static void printDec(int n){
+//             if(n==1){
+//                 System.out.println(n);
+//                 return;
+//             }
+//             printDec(n-1);
+//             System.out.println(n+" ");
+            
+//         }
+//     public static void main(String[] args) {
+//         int n = 10;
+//         printDec(n);
+//     }
+// }
+
+// public class practice {
+//     public static int fact(int n){
+//             if(n==0){
+//                 return 1;
+//             }
+//             int fnm1 = fact(n-1);
+//             int fn = n*fnm1;
+//             return fn;
+//         }
+//     public static void main(String[] args) {
+//         int n = 5;
+//         System.out.println(fact(n));
+//     }
+// }
+
+public class practice {
+    public static int printfib(int n){
+        if(n == 0 || n == 1){
+        return n;
+    }
+           int fibnm2 = printfib(n-2);
+           int fibnm1 = printfib(n-1);
+           int fib = fibnm1+fibnm2;
+           return fib;
+        }
     public static void main(String[] args) {
-        LinkedList<Integer> LL = new LinkedList<>();
-        LL.addLast(1);
-        LL.addLast(1);
-        LL.addLast(2);
-        LL.addFirst(3);
-        LL.addFirst(4);
-        LL.removeFirst();
-        LL.removeLast();
-        System.out.println(LL);
+        int n = 25;
+        System.out.println(printfib(n));
     }
 }

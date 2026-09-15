@@ -102,7 +102,7 @@
 // }
 
 
-///largest number///
+///largest number///    
 // public class arrays{
 //         public static int getlargest(int numbers[]){
 
@@ -297,7 +297,7 @@ public class arrays{
                         ms = Math.max(cs, ms);
                 }
                 System.out.println("our max subarray sum is :"+ms);
-}
+        }
 public static void main(String args[]){
         int numbers[]={-2,-3,4,-1,-2,1,5,-3};
         kadanes(numbers);
@@ -341,27 +341,27 @@ public static void main(String args[]){
 
 
 //sell stock//
-// import java.util.*;
-// public class arrays{
+import java.util.*;
+public class arrays{
 
-//         public static int buyAndSellStoks(int prices[]){
-//                 int buyPrice = Integer.MAX_VALUE;
-//                 int maxProfit = 0;
+        public static int buyAndSellStoks(int prices[]){
+                int buyPrice = Integer.MAX_VALUE;//track lowest buying price
+                int maxProfit = 0;
 
-//                 for(int i=0;i<prices.length;i++){
-//                         if(buyPrice<prices[i]){////profit
-//                                 int profit = prices[i]-buyPrice;////today's profit
-//                                 maxProfit = Math.max(maxProfit,profit);
-//                         }else{
-//                                 buyPrice=prices[i];
-//                         }
+                for(int i=0;i<prices.length;i++){
+                        if(buyPrice<prices[i]){////profit
+                                int profit = prices[i]-buyPrice;////today's profit
+                                maxProfit = Math.max(maxProfit,profit);
+                        }else{
+                                buyPrice=prices[i];
+                        }
                         
-//                 }
-//                 return maxProfit;
-//         }
+                }
+                return maxProfit;
+        }
 
-//         public static void main(String args[]){
-//                 int prices[]={7,1,5,3,6,4};
-//                 System.out.println(buyAndSellStoks(prices));
-//         }
-// }
+        public static void main(String args[]){
+                int prices[]={7,1,5,3,6,4};
+                System.out.println(buyAndSellStoks(prices));
+        }
+}
