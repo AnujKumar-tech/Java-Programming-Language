@@ -40,7 +40,6 @@
 
 
 //priority Queue for Objects
-
 // import java.util.Comparator;
 // import java.util.PriorityQueue;
 // public class Heaps {
@@ -56,7 +55,6 @@
 //         public int compareTo(Student s2){
 //             return this.rank - s2.rank;
 //         }
-        
 //     }
 //     public static void main(String args[]){
 //         PriorityQueue<Student> pq = new PriorityQueue<>();
@@ -313,9 +311,8 @@
 //     }
 // }
 
-import java.util.PriorityQueue;
-
 ///sliding Window Maximum
+import java.util.PriorityQueue;
 public class Heaps {
     static class Pair implements Comparable<Pair>{
         int val;

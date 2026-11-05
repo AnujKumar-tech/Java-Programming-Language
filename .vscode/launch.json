@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "BST",
+      "request": "launch",
+      "mainClass": "BST",
+      "projectName": "Java Programming Language_347e2185"
+    },
+    {
+      "type": "java",
       "name": "arraysPractice",
       "request": "launch",
       "mainClass": "arraysPractice",

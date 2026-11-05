@@ -1,4 +1,4 @@
-//Tree PreOrder
+// Tree PreOrder
 // public class BinaryTreesB {
 //     static class Node {
 //         int data;
@@ -203,7 +203,6 @@
 //                 return;
 //             }
 //             Queue<Node> q = new LinkedList<>();
-//             q.add(root);
 //             q.add(null);
 
 //             while(!q.isEmpty()){
@@ -656,7 +655,7 @@
 //             return true;
 //         }
 //         boolean foundLeft =  getPath(root.left, n,path1);
-//         boolean foundRight =  getPath(root.right, n,path1);
+//         boolean foundRight = getPath(root.right, n,path1);
 
 //         if(foundLeft || foundRight){
 //             return true;

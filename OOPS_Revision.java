@@ -30,30 +30,30 @@
 
 
 //Constructors
-public class OOPS_Revision {
-    public static void main(String args[]){
-        Student s1 = new Student();
-        Student s2 = new Student("Anuj");
-        Student s3 = new Student(123);
-        // Student s4 = new Student("aman",234);
+// public class OOPS_Revision {
+//     public static void main(String args[]){
+//         Student s1 = new Student();
+//         Student s2 = new Student("Anuj");
+//         Student s3 = new Student(123);
+//         // Student s4 = new Student("aman",234);
 
-        Student s2 = new Student(s1);
-        s2.password = "xyz";
-    }
-}
-class Student{
-    String name;
-    int roll;
-    String password;
+//         Student s2 = new Student(s1);
+//         s2.password = "xyz";
+//     }
+// }
+// class Student{
+//     String name;
+//     int roll;
+//     String password;
     
-    Student(){
-        System.out.println("constructor is called..");
-    }
+//     Student(){
+//         System.out.println("constructor is called..");
+//     }
 
-    Student(String name){
-        this.name = name;
-    }
-    Student(int roll){
-        this.roll = roll;
-    }
-}
+//     Student(String name){
+//         this.name = name;
+//     }
+//     Student(int roll){
+//         this.roll = roll;
+//     }
+// }

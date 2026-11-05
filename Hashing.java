@@ -1,5 +1,4 @@
 // import java.util.*;
-
 // import java.util.HashMap;
 // public class Hashing {
 //     public static void main(String[] args) {
@@ -104,6 +103,7 @@
 //                 }
 //                 di++;
 //             }
+
 //             return -1;
 //         }
 //         private void rehash(){
@@ -233,7 +233,6 @@
 //         System.out.println(tm);
 //     }
 // }
-
 
 //Majority element
 // import java.util.*;
@@ -401,9 +400,11 @@
 //     }
 // }
 
-import java.util.HashMap;
+// import java.util.HashMap;
+// import java.util.HashSet;
+// import java.util.Iterator;
+
 import java.util.HashSet;
-import java.util.Iterator;
 
 ///Count Distinct Elements
 // import java.util.*;
@@ -423,6 +424,9 @@ import java.util.Iterator;
 
 
 //Union & Intersection of 2 arraya
+// import java.util.HashMap;
+// import java.util.HashSet;
+// import java.util.Iterator;
 // public class Hashing {
 //     public static void main(String[] args) {
 //         int arr1[] = {7,3,9};
@@ -521,6 +525,7 @@ import java.util.Iterator;
 
 
 //Subarray sum equal to k
+import java.util.*;
 public class Hashing {
     public static void main(String[] args) {
         int arr [] = {10,2,-2,-20,10};

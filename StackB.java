@@ -211,7 +211,7 @@
 // import java.util.*;
 // public class StackB {
 //     public static void stockSpan(int stocks[],int span[]){
-        // Stack<Integer> s = new Stack<>();
+//         Stack<Integer> s = new Stack<>();
 //         span[0] = 1;
 //         s.push(0);
 
@@ -244,7 +244,7 @@
 import java.util.*;
 public class StackB {
     public static void main(String[] args) {// O(n)
-        int arr[] = {3,5,2,1,0,8};
+        int arr[] = {5,2,7,3,4,0,9};
         Stack<Integer> s = new Stack<>();
         int nxtGreater[] = new int[arr.length];
 

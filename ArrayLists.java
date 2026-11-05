@@ -3,7 +3,7 @@
 //     public static void main(String args[]){
 //         //Java collection Framwork
 //         ArrayList<Integer>list = new ArrayList<>();
-//         ArrayList<String>list2 = new ArrayList<>();
+//         ArrayList<String>list2 = new ArrayLabout:blank#blockedist<>();
 //         ArrayList<Boolean>list3 = new ArrayList<>();
 
 //         //Add Operation - O(1)
@@ -121,7 +121,7 @@
 //     }
 // }
 
-// //Multi - Dimentional ArrayList
+//Multi - Dimentional ArrayList
 // public class ArrayLists {
 //     public static void main(String args[]){
 //         ArrayList<ArrayList<Integer>> mainList = new ArrayList<>();
@@ -174,13 +174,13 @@
 //     }
 // }
 
-import java.util.ArrayList;
+// import java.util.ArrayList;
 
-///Container with Most Water//
+// /Container with Most Water//
 // For given n lines on x-axis, use 2 lines to form a container such
 // that it holds maximum water.
 
-//Brute Force Approach - O(n^2)
+// Brute Force Approach - O(n^2)
 // public class ArrayLists {
 //     public static int storeWater(ArrayList<Integer>height){
 //         int maxWater = 0;
@@ -210,7 +210,7 @@ import java.util.ArrayList;
 //     }
 // }
 
-//2 Pointer Approach
+// 2 Pointer Approach
 // public class ArrayLists {
 //     public static int storeWater(ArrayList<Integer> height){
 //         int maxWater = 0;
@@ -249,8 +249,8 @@ import java.util.ArrayList;
 // }
 
 
-//Pair Sum -1 (Brute Force) - O(n^2)
-//Find if any pair in a Sorted ArrayList has a target sum.
+// Pair Sum -1 (Brute Force) - O(n^2)
+// Find if any pair in a Sorted ArrayList has a target sum.
 
 // public class ArrayLists {
 //     public static boolean pairSum1(ArrayList<Integer>list,int target){
@@ -277,7 +277,7 @@ import java.util.ArrayList;
 //     }
 // }
 
-//Pair Sum - 2 pointer Approach - O(n)
+// Pair Sum - 2 pointer Approach - O(n)
 // public class ArrayLists {
 //     public static boolean pairSum1(ArrayList<Integer>list,int target){
 //         int lp = 0;
@@ -354,31 +354,31 @@ import java.util.ArrayList;
 //     }
 // }
 
-//ArrayLists Practice Question
-//Q1
-public class ArrayLists {
-    public static boolean printIorD(ArrayList<Integer>nums){
-        boolean inc = true;
-        boolean dec = false;
-        for(int i=0;i<nums.size()-1;i++){
-            if(nums.get(i)> nums.get(i+1))
-                inc = false;
-            if(nums.get(i)<nums.get(i+1))
-                dec = false;
-        }
-        return inc ||dec;
-    }
-        public static void main(String args[]){
-           ArrayList<Integer>nums = new ArrayList<>();
-           nums.add(6);
-           nums.add(5);
-           nums.add(4);
-           nums.add(4);
-           System.out.println(printIorD(nums));
-        }
-}
+// ArrayLists Practice Question
+// Q1
+// public class ArrayLists {
+//     public static boolean printIorD(ArrayList<Integer>nums){
+//         boolean inc = true;
+//         boolean dec = false;
+//         for(int i=0;i<nums.size()-1;i++){
+//             if(nums.get(i)> nums.get(i+1))
+//                 inc = false;
+//             if(nums.get(i)<nums.get(i+1))
+//                 dec = false;
+//         }
+//         return inc ||dec;
+//     }
+//         public static void main(String args[]){
+//            ArrayList<Integer>nums = new ArrayList<>();
+//            nums.add(6);
+//            nums.add(5);
+//            nums.add(4);
+//            nums.add(4);
+//            System.out.println(printIorD(nums));
+//         }
+// }
 
-//Q2
+// //Q2
 // import java.util.*;
 // public class ArrayLists {
 //     public static ArrayList<Integer> lonely(ArrayList<Integer>nums){

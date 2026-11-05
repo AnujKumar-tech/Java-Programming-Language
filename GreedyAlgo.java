@@ -1,3 +1,4 @@
+// Activity Selection
 // import java.util.*;
 // public class GreedyAlgo {   //0(n)
 //     public static void main(String[] args) {
@@ -133,7 +134,6 @@
 //Max Length Chain of Pairs
 // import java.util.*;
 // public class GreedyAlgo {
-
 //     public static void main(String[] args) {
 //         int pairs[][] = {{5,24},{39,60},{5,28},{27,40},{50,90}};
 
@@ -148,7 +148,6 @@
 //                 chainEnd = pairs[i][1];
 //             }
 //         }
-
 //         System.out.println("max length of chain ="+chainLen);
 //     }
 // }
@@ -186,46 +185,46 @@
 
 
 //Job Sequencing Problem
-// import java.util.*;
-// public class GreedyAlgo {
-//     static class Job {
-//         int deadline;
-//         int profit;
-//         int id; //0(A), 1(B), 2(c)
+import java.util.*;
+public class GreedyAlgo {
+    static class Job {
+        int deadline;
+        int profit;
+        int id; //0(A), 1(B), 2(c)
 
-//         public Job(int i, int d, int p){
-//             id = i;
-//             deadline = d;
-//             profit = p;
-//         }
-//     }
-//     public static void main(String args[]){
-//         int jobsInfo[][] = {{4,20},{1,10},{1,40},{1,30}};
+        public Job(int i, int d, int p){
+            id = i;
+            deadline = d;
+            profit = p;
+        }
+    }
+    public static void main(String args[]){
+        int jobsInfo[][] = {{4,20},{1,10},{1,40},{1,30}};
 
-//         ArrayList<Job> jobs = new ArrayList<>();
+        ArrayList<Job> jobs = new ArrayList<>();
 
-//         for(int i=0; i<jobsInfo.length;i++){
-//             jobs.add(new Job(i, jobsInfo[i][0],jobsInfo[i][1]));
-//         }
-//         Collections.sort(jobs,(obj1,obj2) -> obj2.profit-obj1.profit);//descending order of profit
+        for(int i=0; i<jobsInfo.length;i++){
+            jobs.add(new Job(i, jobsInfo[i][0],jobsInfo[i][1]));
+        }
+        Collections.sort(jobs,(obj1,obj2) -> obj2.profit-obj1.profit);//descending order of profit
         
-//         ArrayList<Integer> seq = new ArrayList<>();
-//         int time = 0;
-//         for(int i=0; i<jobs.size(); i++){
-//             Job curr = jobs.get(i);
-//             if(curr.deadline > time){
-//                 seq.add(curr.id);
-//                 time++;
-//             }
-//         }
-//         System.out.println("max jobs = "+ seq.size());
-//         for(int i=0; i<seq.size(); i++){
-//             System.out.print(seq.get(i)+" ");
-//         }
-//         System.out.println();
+        ArrayList<Integer> seq = new ArrayList<>();
+        int time = 0;
+        for(int i=0; i<jobs.size(); i++){
+            Job curr = jobs.get(i);
+            if(curr.deadline > time){
+                seq.add(curr.id);
+                time++;
+            }
+        }
+        System.out.println("max jobs = "+ seq.size());
+        for(int i=0; i<seq.size(); i++){
+            System.out.print(seq.get(i)+" ");
+        }
+        System.out.println();
 
-//     }
-// }
+    }
+}
 
 
 ///Chocola Problem
@@ -235,41 +234,41 @@
 // the line the break goes along. Let us denote the costs of breaking along consecutive vertical lines
 // with x1, x2, ... , xm-1 and along horizontal lines with y1, y2, ... , yn-1.
 // Compute the minimal cost of breaking the whole chocolate into single squares.
-import java.util.*;
-public class GreedyAlgo {
-    public static void main(String[] args) {
-        int n = 4, m = 6;
-        Integer costVer[] = {2,1,3,1,4};//m-1
-        Integer costHor[] = {4,1,2};//n-1
+// import java.util.*;
+// public class GreedyAlgo {
+//     public static void main(String[] args) {
+//         int n = 4, m = 6;
+//         Integer costVer[] = {2,1,3,1,4};//m-1
+//         Integer costHor[] = {4,1,2};//n-1
 
-        Arrays.sort(costVer,Collections.reverseOrder());
-        Arrays.sort(costHor,Collections.reverseOrder());
+//         Arrays.sort(costVer,Collections.reverseOrder());
+//         Arrays.sort(costHor,Collections.reverseOrder());
 
-        int h = 0, v = 0;
-        int hp = 1, vp = 1;
-        int cost = 0;
+//         int h = 0, v = 0;
+//         int hp = 1, vp = 1;
+//         int cost = 0;
 
-        while(h < costHor.length && v < costVer.length){
-            if(costVer[v] <= costHor[h]){ //horizontal cut
-                cost += (costHor[h] * vp);
-                hp++;
-                h++;
-            }else{ //vertical cut
-                cost += (costVer[v] * hp);
-                vp++;
-                v++;
-            }
-        }
-        while(h < costHor.length){
-            cost += (costVer[h] * vp);
-            vp++;
-            v++;
-        }
-        while(v < costVer.length){
-            cost += (costVer[v] * hp);
-            vp++;
-            v++;
-        }
-        System.out.println("min cost of cuts ="+ cost);
-    }
-}
+//         while(h < costHor.length && v < costVer.length){
+//             if(costVer[v] <= costHor[h]){ //horizontal cut
+//                 cost += (costHor[h] * vp);
+//                 hp++;
+//                 h++;
+//             }else{ //vertical cut
+//                 cost += (costVer[v] * hp);
+//                 vp++;
+//                 v++;
+//             }
+//         }
+//         while(h < costHor.length){
+//             cost += (costVer[h] * vp);
+//             vp++;
+//             v++;
+//         }
+//         while(v < costVer.length){
+//             cost += (costVer[v] * hp);
+//             vp++;
+//             v++;
+//         }
+//         System.out.println("min cost of cuts ="+ cost);
+//     }
+// }

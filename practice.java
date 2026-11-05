@@ -523,18 +523,79 @@ import java.util.Scanner;
 //     }
 // }
 
+// public class practice {
+//     public static int printfib(int n){
+//         if(n == 0 || n == 1){
+//         return n;
+//     }
+//            int fibnm2 = printfib(n-2);
+//            int fibnm1 = printfib(n-1);
+//            int fib = fibnm1+fibnm2;
+//            return fib;
+//         }
+//     public static void main(String[] args) {
+//         int n = 25;
+//         System.out.println(printfib(n));
+//     }
+// }
+
+// public class practice {
+//     public static void main(String[] args) {
+//         Student s1 = new Student("Anuj");
+//         System.out.println(s1.name);
+//     }
+// }
+
+// class Student{
+//     String name;
+//     int roll;
+
+//     Student(String name){
+//         this.name = name;
+//     }
+// }
+
+// public class practice {
+//     public static class Node{
+//         int data;
+//         Node next;
+
+//         public Node(int data){
+//             this.data = data;
+//             this.next = null;
+//         }
+//     }
+//     public static Node head;
+//     public  static Node tail;
+
+//     public void addFirst(int data){
+//         if(head == null){
+//             head = tail = newNode;
+//             return;
+//         }
+//         Node newNode = new Node(data);
+//         newNode.next = head;
+//         head = newNode;
+
+//     }
+//     public static void main(String[] args) {
+//         LinkedList ll = new LinkedList();
+//         ll.addFirst(1);
+//         ll.addFirst(2);
+//     }
+// }
+
+import java.util.*;
 public class practice {
-    public static int printfib(int n){
-        if(n == 0 || n == 1){
-        return n;
-    }
-           int fibnm2 = printfib(n-2);
-           int fibnm1 = printfib(n-1);
-           int fib = fibnm1+fibnm2;
-           return fib;
-        }
     public static void main(String[] args) {
-        int n = 25;
-        System.out.println(printfib(n));
+        Queue<Integer> q = new LinkedList<>();
+        q.add(1);
+        q.add(2);
+        q.add(3);
+
+        while(!q.isEmpty()){
+            System.out.println(q.peek());
+            q.remove();
+        }
     }
 }
